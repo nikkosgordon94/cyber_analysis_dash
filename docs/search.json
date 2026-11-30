@@ -14,17 +14,17 @@
     "text": "In the Data set mentioned above, I will be focusing on the following questions:\n\nWhat kind of attacks occur most frequently?\n\n\nWhat is the distribution of threat severity?\n\n\nHow did the CISO or the Security Analyst respond?\n\n\nWhat are the anomaly scores across attack types?"
   },
   {
-    "objectID": "cyber_intrusion_analysis.html",
-    "href": "cyber_intrusion_analysis.html",
-    "title": "Cyber Intrusion Analysis",
-    "section": "",
-    "text": "Cyber Attack Distribution\n\n\n\n\n\n\n\n\nThreat Severity\n\n\n\n\n\n\n\n\nRecords of Severity Level\n\n\n\n\n\n\n\n\nAnomaly Scores Across Cyber Attacks"
-  },
-  {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About Creator",
     "section": "",
     "text": "I am passionate about cybersecurity, particularly cyber intrusion analysis, network security, and understanding how hackers identify and exploit vulnerabilities. I have a growing interest in studying attacker behaviors, tactics, techniques, and procedures (TTPs), including how Advanced Persistent Threats (APTs) operate and conduct sophisticated cyberattacks. I am familiar with the MITRE ATT&CK Framework and its use in identifying, classifying, and analyzing adversarial techniques. My goal is to continue developing my skills in threat detection, intrusion analysis, and understanding the evolving cybersecurity landscape while building the knowledge necessary to identify, investigate, and defend against cyber threats with CIA triad principals."
+  },
+  {
+    "objectID": "cyber_intrusion_analysis.html",
+    "href": "cyber_intrusion_analysis.html",
+    "title": "Cyber Intrusion Analysis",
+    "section": "",
+    "text": "Cyber Attack Distribution\n\n\n\n\n\n\nKey Takeaway:\nThis visualization provides an overview of the different types of cyberattacks recorded in the dataset. Comparing the frequency of each attack type helps identify which threats occur most often and which may require additional attention. Understanding the distribution of attacks can help cybersecurity professionals prioritize monitoring efforts and allocate resources toward commonly observed threats.\n\n\nThreat Severity\n\n\n\n\n\n\nKey Takeaway:\nThe threat severity visualization demonstrates how cybersecurity incidents are distributed across different severity levels. By examining the percentage of low-, medium-, and high-severity incidents, security analysts can better understand the overall risk profile of the network. This information can help determine which incidents require immediate investigation and which can be handled through routine security monitoring.\n\n\nRecords of Severity Level\n\n\n\n\n\n\nKey Takeaway:\nThe violin plot provides insight into how anomaly scores vary across different cyberattack categories. It helps identify patterns, differences in score distributions, and unusually high or low anomaly scores. Comparing these distributions can help analysts recognize which attack types demonstrate more unusual network behavior and may warrant further investigation.\n\n\nAnomaly Scores Across Cyber Attacks"
   }
 ]
