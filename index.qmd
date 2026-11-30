@@ -1,3 +1,19 @@
 ---
 title: "Project Summary"
 ---
+
+**Description**: The data set I've chosen to work with is called "Cyber Security Attacks." This data is comprised of 40,000 variables in 25 columns and is synthetic data I'm using for educational purposes. In this data set, there are various factors included such as time stamps, geographical locations, ports, packets, type of traffic, warnings, attack type, threat level, proxy information, etc. What I will be doing for this assignment is data cleaning and filtering with Dplyr, some Exploratory Data Analysis, and creating visualizations to specific questions about these attacks.
+
+[Cyber Security Attacks DF](https://www.kaggle.com/datasets/teamincribo/cyber-security-attacks)
+
+**By**: Incribo
+
+## In the Data set mentioned above, I will be focusing on the following questions:
+
+### What kind of attacks occur most frequently?
+
+### What is the distribution of threat severity?
+
+### How did the CISO or the Security Analyst respond?
+
+### What are the anomaly scores across attack types?

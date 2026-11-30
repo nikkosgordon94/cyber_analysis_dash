@@ -1,0 +1,162 @@
+---
+title: "Cyber Intrusion Analysis"
+format: html
+author: "Nikkos Gordon"
+date: 11/29/2026
+---
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, include=FALSE}
+library(tidyverse)
+library(plotly)
+library(dplyr)
+library(ggplot2)
+library(ggiraph)
+library(maps)
+library(tidygeocoder)
+```
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, include=FALSE}
+data <- read.csv("data/cybersecurity_attacks.csv")
+
+glimpse(data)
+
+data <- data |> 
+  mutate(Payload.Data = NULL,
+         Device.Information = NULL,
+         Firewall.Logs = NULL,
+         IDS.IPS.Alerts = NULL)
+
+data <- data |> 
+  rename(timestamp = Timestamp,
+         ip_source = Source.IP.Address,
+         source_port = Source.Port,
+         ip_destination = Destination.IP.Address,
+         destination_port = Destination.Port,
+         traffic_type = Traffic.Type,
+         protocol = Protocol,
+         packet_type = Packet.Type,
+         packet_length = Packet.Length,
+         attack_type = Attack.Type,
+         attack_signature = Attack.Signature,
+         alerts = Alerts.Warnings,
+         action_taken = Action.Taken,
+         threat_level = Severity.Level,
+         malware_indication = Malware.Indicators,
+         anomaly_score = Anomaly.Scores,
+         server_proxy = Proxy.Information,
+         location = Geo.location.Data,
+         network_segmentation = Network.Segment,
+         log_source = Log.Source)
+
+data |> 
+  mutate(timestamp = ymd_hms(timestamp))
+
+colSums(is.na(data))
+
+empty_values <- data |>
+  summarise(across(where(is.character),
+                   ~sum(trimws(.x) == "",
+                        na.rm = TRUE)))
+
+dataframe <- data |>
+  mutate(date = as.Date(timestamp),
+         year = year(timestamp),
+         month = month(timestamp, label = TRUE),
+         day = day(timestamp),
+         hour = hour(timestamp))
+
+sum(duplicated(dataframe))
+
+
+```
+
+# Cyber Attack Distribution
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+attack_summary <- dataframe |>
+  count(attack_type, sort = TRUE)
+
+View(attack_summary)
+
+attack_plot <- ggplot(attack_summary, aes(x = reorder(attack_type, n), y = n, fill = attack_type)) +
+  geom_col() +
+  coord_flip() +
+  labs(title = "Distribution of Cyberattack Types",
+       subtitle = "Frequency of recorded cybersecurity incidents",
+       x = "Attack Type",
+       y = "Number of Records",
+       fill = "Attack Type") +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold", size = 16), legend.position = "none")
+
+ggplotly(attack_plot)
+```
+
+# Threat Severity
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+severity_summary <- dataframe |>
+  count(threat_level) |>
+  mutate(percentage = round(n / sum(n) * 100, 2))
+
+View(severity_summary)
+
+severity_plot <- ggplot(severity_summary, aes(x = threat_level, y = n, fill = threat_level)) +
+  geom_col() +
+  geom_text(aes(label = paste0(n, " (", percentage, "%)")), vjust = -0.5) +
+  labs(title = "Cybersecurity Threat Severity",
+       subtitle = "Distribution of low, medium, and high severity records",
+       x = "Threat Severity",
+       y = "Number of Records",
+       fill = "Severity") +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 12),
+        legend.position = "none")
+
+ggplotly(severity_plot)
+```
+
+# Records of Severity Level
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+response_severity <- dataframe |>
+  count(threat_level, action_taken)
+
+View(response_severity)
+
+response_plot <- ggplot(response_severity, 
+                        aes(x = threat_level,
+                            y = n,
+                            color = action_taken,text = paste("Threat Severity:", threat_level,
+                                                              "<br>Action Taken:", action_taken,
+                                                              "<br>Number of Records:", n))) +
+  geom_point(size = 1, alpha = 0.5) +
+  labs(title = "Security Responses by Threat Severity",
+       subtitle = "Comparing security actions across severity categories",
+       x = "Threat Severity",
+       y = "Number of Records",
+       color = "Action Taken") +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold", size = 10))
+
+ggplotly(response_plot, tooltip = "text")
+```
+
+# Anomaly Scores Across Cyber Attacks
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+anomaly_plot <- ggplot(
+  dataframe,
+  aes(x = attack_type, y = anomaly_score, fill = attack_type))+
+  geom_violin(alpha = 0.6, trim = FALSE) +
+  geom_boxplot(width = 0.15, outlier.size = 0.5, alpha = 0.5) +
+  labs(title = "Anomaly Score Distribution Across Cyberattack Types",
+       subtitle = "Violin plot with boxplot overlay",
+       x = "Attack Type",
+       y = "Anomaly Score") +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold", size = 16),
+        legend.position = "none")
+
+ggplotly(anomaly_plot)
+```

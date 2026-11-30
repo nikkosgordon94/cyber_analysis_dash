@@ -8,6 +8,8 @@ website:
     right:
       - href: index.qmd
         text: Home
+      - href: cyber_intrusion_analysis.qmd
+        text: Analysis
       - about.qmd
 
 format:

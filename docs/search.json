@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "cyber_intrusion_analysis.html",
+    "href": "cyber_intrusion_analysis.html",
+    "title": "Cyber Intrusion Analysis",
+    "section": "",
+    "text": "Cyber Attack Distribution\n\n\n\n\n\n\n\n\nThreat Severity\n\n\n\n\n\n\n\n\nRecords of Severity Level\n\n\n\n\n\n\n\n\nAnomaly Scores Across Cyber Attacks"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Project Summary",
+    "section": "",
+    "text": "Description: The data set I’ve chosen to work with is called “Cyber Security Attacks.” This data is comprised of 40,000 variables in 25 columns and is synthetic data I’m using for educational purposes. In this data set, there are various factors included such as time stamps, geographical locations, ports, packets, type of traffic, warnings, attack type, threat level, proxy information, etc. What I will be doing for this assignment is data cleaning and filtering with Dplyr, some Exploratory Data Analysis, and creating visualizations to specific questions about these attacks.\nCyber Security Attacks DF\nBy: Incribo"
+  },
+  {
+    "objectID": "index.html#in-the-data-set-mentioned-above-i-will-be-focusing-on-the-following-questions",
+    "href": "index.html#in-the-data-set-mentioned-above-i-will-be-focusing-on-the-following-questions",
+    "title": "Project Summary",
+    "section": "In the Data set mentioned above, I will be focusing on the following questions:",
+    "text": "In the Data set mentioned above, I will be focusing on the following questions:\n\nWhat kind of attacks occur most frequently?\n\n\nWhat is the distribution of threat severity?\n\n\nHow did the CISO or the Security Analyst respond?\n\n\nWhat are the anomaly scores across attack types?"
+  }
+]
