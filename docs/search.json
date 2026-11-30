@@ -19,5 +19,12 @@
     "title": "Cyber Intrusion Analysis",
     "section": "",
     "text": "Cyber Attack Distribution\n\n\n\n\n\n\n\n\nThreat Severity\n\n\n\n\n\n\n\n\nRecords of Severity Level\n\n\n\n\n\n\n\n\nAnomaly Scores Across Cyber Attacks"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Creator",
+    "section": "",
+    "text": "I am passionate about cybersecurity, particularly cyber intrusion analysis, network security, and understanding how hackers identify and exploit vulnerabilities. I have a growing interest in studying attacker behaviors, tactics, techniques, and procedures (TTPs), including how Advanced Persistent Threats (APTs) operate and conduct sophisticated cyberattacks. I am familiar with the MITRE ATT&CK Framework and its use in identifying, classifying, and analyzing adversarial techniques. My goal is to continue developing my skills in threat detection, intrusion analysis, and understanding the evolving cybersecurity landscape while building the knowledge necessary to identify, investigate, and defend against cyber threats with CIA triad principals."
   }
 ]
