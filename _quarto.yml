@@ -1,0 +1,22 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Cyber Analysis Dash"
+  navbar:
+    right:
+      - href: index.qmd
+        text: Home
+      - about.qmd
+
+format:
+  html:
+    theme:
+      light: morph
+      dark: solar
+    css: styles.css
+    toc: true
+
+editor: visual
+
