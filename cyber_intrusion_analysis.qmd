@@ -67,7 +67,15 @@ dataframe <- data |>
 
 sum(duplicated(dataframe))
 
+# Cybersecurity color palette
 
+cyber_colors <- c("#172554",  # Dark navy
+                  "#06B6D4",  # Electric cyan
+                  "#A3E635",  # Lime green
+                  "#C084FC",  # Purple
+                  "#F97316",  # Orange
+                  "#E879F9",  # Magenta
+                  "#14B8A6")   # Teal
 ```
 
 # Cyber Attack Distribution
@@ -78,23 +86,30 @@ attack_summary <- dataframe |>
 
 View(attack_summary)
 
-attack_plot <- ggplot(attack_summary, aes(x = reorder(attack_type, n), y = n, fill = attack_type)) +
+attack_plot <- ggplot(
+  attack_summary,
+  aes(x = reorder(attack_type, n),
+      y = n,
+      fill = n)) +
   geom_col() +
   coord_flip() +
+  scale_fill_gradient(low = "#06B6D4",
+                      high = "#172554") +
   labs(title = "Distribution of Cyberattack Types",
        subtitle = "Frequency of recorded cybersecurity incidents",
        x = "Attack Type",
        y = "Number of Records",
-       fill = "Attack Type") +
+       fill = "Frequency", hjust = 0.5) +
   theme_minimal() +
-  theme(plot.title = element_text(face = "bold", size = 16), legend.position = "none")
+  theme(plot.title = element_text(face = "bold", size = 16),
+        panel.grid.minor = element_blank())
 
 ggplotly(attack_plot)
 ```
 
 # **Key Takeaway:**
 
-### This visualization provides an overview of the different types of cyberattacks recorded in the dataset. Comparing the frequency of each attack type helps identify which threats occur most often and which may require additional attention. Understanding the distribution of attacks can help cybersecurity professionals prioritize monitoring efforts and allocate resources toward commonly observed threats.
+### This visualization provides an overview of the different types of cyber attacks recorded in the dataset. Comparing the frequency of each attack type helps identify which threats occur most often and which may require additional attention. Understanding the distribution of attacks can help cybersecurity professionals prioritize monitoring efforts and allocate resources toward commonly observed threats.
 
 # Threat Severity
 
@@ -105,16 +120,21 @@ severity_summary <- dataframe |>
 
 View(severity_summary)
 
-severity_plot <- ggplot(severity_summary, aes(x = threat_level, y = n, fill = threat_level)) +
+severity_plot <- ggplot(severity_summary, aes(x = threat_level,
+                                              y = n,
+                                              fill = threat_level)) +
   geom_col() +
-  geom_text(aes(label = paste0(n, " (", percentage, "%)")), vjust = -0.5) +
-  labs(title = "Cybersecurity Threat Severity",
-       subtitle = "Distribution of low, medium, and high severity records",
+  geom_text(aes(label = paste0(percentage, "%")), vjust = -0.2) +
+  scale_fill_manual(values = c("Low" = "#A3E635",
+                               "Medium" = "#F97316",
+                               "High" = "#E879F9")) +
+  labs(title = "Distribution of Threat Severity",
+       subtitle = "Percentage of cybersecurity incidents by severity",
        x = "Threat Severity",
        y = "Number of Records",
        fill = "Severity") +
   theme_minimal() +
-  theme(plot.title = element_text(size = 12),
+  theme(plot.title = element_text(face = "bold", size = 16),
         legend.position = "none")
 
 ggplotly(severity_plot)
@@ -132,38 +152,49 @@ response_severity <- dataframe |>
 
 View(response_severity)
 
-response_plot <- ggplot(response_severity, 
-                        aes(x = threat_level,
-                            y = n,
-                            color = action_taken,text = paste("Threat Severity:", threat_level,
-                                                              "<br>Action Taken:", action_taken,
-                                                              "<br>Number of Records:", n))) +
-  geom_point(size = 1, alpha = 0.5) +
+response_severity <- dataframe |>
+  count(threat_level, action_taken)
+
+response_plot <- ggplot(response_severity,aes(x = threat_level,
+                                              y = n,
+                                              color = action_taken,
+                                              text = paste("Threat Severity:", threat_level,
+                                                           "<br>Action Taken:", action_taken,
+                                                           "<br>Number of Records:", n))) +
+  geom_point(size = 4, alpha = 0.5) +
+  scale_color_manual(values = cyber_colors) +
   labs(title = "Security Responses by Threat Severity",
        subtitle = "Comparing security actions across severity categories",
        x = "Threat Severity",
        y = "Number of Records",
        color = "Action Taken") +
   theme_minimal() +
-  theme(plot.title = element_text(face = "bold", size = 10))
+  theme(plot.title = element_text(face = "bold", size = 16))
 
 ggplotly(response_plot, tooltip = "text")
 ```
 
 # **Key Takeaway:**
 
-### The violin plot provides insight into how anomaly scores vary across different cyberattack categories. It helps identify patterns, differences in score distributions, and unusually high or low anomaly scores. Comparing these distributions can help analysts recognize which attack types demonstrate more unusual network behavior and may warrant further investigation.
+### This visualization examines how different security responses correspond to threat severity levels. By comparing actions such as blocking, monitoring, or allowing network activity, analysts can evaluate how security measures are applied across different levels of risk. Understanding these relationships can help identify whether security responses are appropriately aligned with the potential severity of detected threats.
 
 # Anomaly Scores Across Cyber Attacks
 
 ```{r echo=FALSE, warning=FALSE, message=FALSE}
 anomaly_plot <- ggplot(
   dataframe,
-  aes(x = attack_type, y = anomaly_score, fill = attack_type))+
-  geom_violin(alpha = 0.6, trim = FALSE) +
-  geom_boxplot(width = 0.15, outlier.size = 0.5, alpha = 0.5) +
+  aes(x = attack_type,
+      y = anomaly_score,
+      fill = attack_type)) +
+  geom_violin(alpha = 0.8,
+              trim = FALSE) +
+  geom_boxplot(width = 0.15,
+               fill = "#172554",
+               color = "#06B6D4",
+               outlier.size = 0.8) +
+  scale_fill_manual(values = cyber_colors) +
   labs(title = "Anomaly Score Distribution Across Cyberattack Types",
-       subtitle = "Violin plot with boxplot overlay",
+       subtitle = "Comparing unusual network behavior",
        x = "Attack Type",
        y = "Anomaly Score") +
   theme_minimal() +
@@ -175,4 +206,4 @@ ggplotly(anomaly_plot)
 
 # **Key Takeaway:**
 
-### This visualization examines how different security responses correspond to threat severity levels. By comparing actions such as blocking, monitoring, or allowing network activity, analysts can evaluate how security measures are applied across different levels of risk. Understanding these relationships can help identify whether security responses are appropriately aligned with the potential severity of detected threats.
+### The violin plot provides insight into how anomaly scores vary across different cyber attack categories. It helps identify patterns, differences in score distributions, and unusually high or low anomaly scores. Comparing these distributions can help analysts recognize which attack types demonstrate more unusual network behavior and may warrant further investigation.
