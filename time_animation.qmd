@@ -1,5 +1,5 @@
 ---
-title: "time_animation"
+title: "Time Analysis of Attacks"
 format: html
 ---
 
@@ -105,7 +105,7 @@ animated_cyber_plot <- ggplot(
   
   labs(
     title = "Cybersecurity Attack Activity Over Time",
-    subtitle = "Attack activity through time: {frame_time}",
+    subtitle = "Attack activity through time: 2020 to late-2023",
     x = "Time",
     y = "Number of Recorded Attacks",
     color = "Attack Type"
@@ -128,14 +128,12 @@ animated_cyber_plot <- ggplot(
 ```
 
 ```{r echo=FALSE, warning=FALSE, message=FALSE, include=FALSE}
-#cyber_animation <- animate(
-#  animated_cyber_plot,
-#  nframes = 100,
-#  fps = 10,
-#  width = 1000,
-#  height = 650,
-#  renderer = gifski_renderer()
-#)
+#cyber_animation <- animate(animated_cyber_plot,
+#                           nframes = 100,
+#                           fps = 10,
+#                           width = 1000,
+#                           height = 650,
+#                           renderer = gifski_renderer())
 
 #cyber_animation
 ```
@@ -145,8 +143,6 @@ animated_cyber_plot <- ggplot(
 #          animation = cyber_animation)
 ```
 
-## Animated Cybersecurity Attack Analysis
-
-This animation demonstrates how cybersecurity attack activity changes over time across different attack categories.
+This animation provides a temporal analysis of cyber security attack activity by illustrating how the frequency of different attack types changes over time. By tracking attack categories through hourly intervals in the data, this visualization can help identify fluctuations in network activity, recurring attack patterns, and periods of increased activity. By understanding these patterns we can support proactive threat monitoring and improve cyber security incident response strategies.
 
 ![Animated visualization of cybersecurity attacks over time](media/cybersecurity_attack_animation.gif)
