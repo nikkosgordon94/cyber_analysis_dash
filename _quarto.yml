@@ -10,6 +10,8 @@ website:
         text: Home
       - href: cyber_intrusion_analysis.qmd
         text: Analysis
+      - href: time_animation.qmd
+        text: Animation
       - href: https://nikkosgordon94.github.io
         text: R Website
       - icon: github

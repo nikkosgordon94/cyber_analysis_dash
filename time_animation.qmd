@@ -1,0 +1,152 @@
+---
+title: "time_animation"
+format: html
+---
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, include=FALSE}
+#install.packages("gganimate")
+#install.packages("gifski")
+library(tidyverse)
+library(plotly)
+library(dplyr)
+library(ggplot2)
+library(tidyverse)
+library(gganimate)
+library(gifski)
+```
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, include=FALSE}
+data <- read.csv("data/cybersecurity_attacks.csv")
+
+data <- data |> 
+  mutate(Payload.Data = NULL,
+         Device.Information = NULL,
+         Firewall.Logs = NULL,
+         IDS.IPS.Alerts = NULL)
+
+data <- data |> 
+  rename(timestamp = Timestamp,
+         ip_source = Source.IP.Address,
+         source_port = Source.Port,
+         ip_destination = Destination.IP.Address,
+         destination_port = Destination.Port,
+         traffic_type = Traffic.Type,
+         protocol = Protocol,
+         packet_type = Packet.Type,
+         packet_length = Packet.Length,
+         attack_type = Attack.Type,
+         attack_signature = Attack.Signature,
+         alerts = Alerts.Warnings,
+         action_taken = Action.Taken,
+         threat_level = Severity.Level,
+         malware_indication = Malware.Indicators,
+         anomaly_score = Anomaly.Scores,
+         server_proxy = Proxy.Information,
+         location = Geo.location.Data,
+         network_segmentation = Network.Segment,
+         log_source = Log.Source)
+
+data |> 
+  mutate(timestamp = ymd_hms(timestamp))
+
+colSums(is.na(data))
+
+empty_values <- data |>
+  summarise(across(where(is.character),
+                   ~sum(trimws(.x) == "",
+                        na.rm = TRUE)))
+
+dataframe <- data |>
+  mutate(date = as.Date(timestamp),
+         year = year(timestamp),
+         month = month(timestamp, label = TRUE),
+         day = day(timestamp),
+         hour = hour(timestamp))
+
+animation_data <- dataframe |>
+  filter(
+    !is.na(timestamp),
+    !is.na(attack_type)
+  ) |>
+  mutate(
+    timestamp = as.POSIXct(timestamp),
+    time_period = floor_date(timestamp, unit = "hour")
+  ) |>
+  count(time_period, attack_type, name = "attack_count") |>
+  arrange(time_period)
+
+cyber_colors <- c("#172554",
+                  "#06B6D4",
+                  "#A3E635",
+                  "#C084FC",
+                  "#F97316",
+                  "#E879F9",
+                  "#14B8A6")
+```
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, include=FALSE}
+animated_cyber_plot <- ggplot(
+  animation_data,
+  aes(
+    x = time_period,
+    y = attack_count,
+    color = attack_type,
+    group = attack_type
+  )
+) +
+  
+  geom_line(linewidth = 1.2) +
+  
+  geom_point(size = 3) +
+  
+  scale_color_manual(
+    values = cyber_colors
+  ) +
+  
+  labs(
+    title = "Cybersecurity Attack Activity Over Time",
+    subtitle = "Attack activity through time: {frame_time}",
+    x = "Time",
+    y = "Number of Recorded Attacks",
+    color = "Attack Type"
+  ) +
+  
+  theme_minimal() +
+  
+  theme(
+    plot.title = element_text(
+      face = "bold",
+      size = 16
+    ),
+    plot.subtitle = element_text(
+      color = "#06B6D4"
+    ),
+    legend.position = "right"
+  ) +
+  
+  transition_reveal(time_period)
+```
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, include=FALSE}
+#cyber_animation <- animate(
+#  animated_cyber_plot,
+#  nframes = 100,
+#  fps = 10,
+#  width = 1000,
+#  height = 650,
+#  renderer = gifski_renderer()
+#)
+
+#cyber_animation
+```
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, include=FALSE}
+#anim_save("cybersecurity_attack_animation.gif",
+#          animation = cyber_animation)
+```
+
+## Animated Cybersecurity Attack Analysis
+
+This animation demonstrates how cybersecurity attack activity changes over time across different attack categories.
+
+![Animated visualization of cybersecurity attacks over time](media/cybersecurity_attack_animation.gif)
